@@ -1,13 +1,12 @@
-.env
-*.env
+# Local dev artifacts
+.env*
 !*.example
-backend/bin/
-node_modules/
-dist/
-.DS_Store
-
 backend/server.log
 backend/.token-test
 backend/.poll-test
 backend/sse-nginx.txt
 frontend/vite-dev.log
+backend/bin/
+node_modules/
+dist/
+.DS_Store
