@@ -61,6 +61,13 @@ func (h *Handlers) Stream(c *gin.Context) {
 		return true
 	}
 
+	// Subscribe BEFORE reading state: any event published from now on is
+	// queued for us, so the snapshot below can't miss an update that races
+	// with it (the classic subscribe-then-read pattern).
+	sub := h.RDB.Subscribe(ctx, pollID)
+	defer sub.Close()
+	msgs := sub.Channel()
+
 	// Count this viewer and tell everyone else watching.
 	viewers, _ := h.RDB.IncrViewers(ctx, pollID)
 	h.RDB.Publish(ctx, pollID, redisx.Event{Type: "viewers", Viewers: viewers})
@@ -86,10 +93,6 @@ func (h *Handlers) Stream(c *gin.Context) {
 	if !write("data: %s\n\n", snap) {
 		return
 	}
-
-	sub := h.RDB.Subscribe(ctx, pollID)
-	defer sub.Close()
-	msgs := sub.Channel()
 
 	heartbeat := time.NewTicker(heartbeatEvery)
 	defer heartbeat.Stop()

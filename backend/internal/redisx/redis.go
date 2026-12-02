@@ -26,7 +26,13 @@ type Client struct {
 }
 
 func New(url string) (*Client, error) {
-	rdb := redis.NewClient(&redis.Options{Addr: url})
+	// ParseURL supports redis:// and rediss:// (TLS, e.g. Upstash) including
+	// credentials and a database suffix like redis://host:6379/1.
+	opts, err := redis.ParseURL(url)
+	if err != nil {
+		return nil, fmt.Errorf("redis: bad REDIS_URL: %w", err)
+	}
+	rdb := redis.NewClient(opts)
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	if err := rdb.Ping(ctx).Err(); err != nil {

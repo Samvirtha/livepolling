@@ -1,0 +1,68 @@
+# Local development stack: MongoDB + Redis + the Go backend + an nginx
+# container serving the built frontend (with /api proxied to the backend).
+#
+#   docker compose up --build
+#   -> app at http://localhost:3000, API at http://localhost:8080/api
+#
+# For frontend hot-reload during development, run `npm run dev` instead and
+# open http://localhost:5173.
+#
+# JWT_SECRET is read from .env (see .env.example); the fallback is a dev-only
+# value so `docker compose up` works on a fresh clone.
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:27017:27017" # so `go run ./cmd/server` works on the host too
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DB: livepoll
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me}
+      CORS_ORIGIN: http://localhost:5173,http://localhost:3000
+      PORT: "8080"
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
