@@ -10,11 +10,11 @@ import (
 )
 
 type Config struct {
-	Port     string
-	MongoURI string
-	MongoDB  string
-	RedisURL string
-	JWTSecret string
+	Port        string
+	MongoURI    string
+	MongoDB     string
+	RedisURL    string
+	JWTSecret   string
 	CORSOrigins []string
 
 	JWTExpire       time.Duration

@@ -8,14 +8,14 @@ import (
 
 func TestValidateEmail(t *testing.T) {
 	cases := map[string]bool{
-		"a@b.co":      true,
+		"a@b.co":                   true,
 		"user.name+tag@example.io": true,
-		"":            false,
-		"no-at-sign":  false,
-		"two@@ats":    false,
-		"space s@x.com": false,
-		"@nolocal.com": false,
-		"nodot@domain": false,
+		"":                         false,
+		"no-at-sign":               false,
+		"two@@ats":                 false,
+		"space s@x.com":            false,
+		"@nolocal.com":             false,
+		"nodot@domain":             false,
 	}
 	for email, want := range cases {
 		err := ValidateEmail(email)

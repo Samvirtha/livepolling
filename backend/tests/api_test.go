@@ -50,12 +50,13 @@ func newTestEnv(t *testing.T, rateLimit int) *testEnv {
 		t.Skipf("skipping integration test: mongo not reachable (%v)", err)
 	}
 	database := db.New(testMongoDB, client)
-	if err := database.EnsureIndexes(ctx); err != nil {
-		t.Fatalf("ensure indexes: %v", err)
-	}
-	// Fresh slate per test package run: safe because it is a dedicated test DB.
+	// Drop first, then create indexes: a drop removes indexes too, and
+	// EnsureIndexes would fail building unique indexes over leftover dup rows.
 	if err := database.Raw().Drop(ctx); err != nil {
 		t.Fatalf("drop test db: %v", err)
+	}
+	if err := database.EnsureIndexes(ctx); err != nil {
+		t.Fatalf("ensure indexes: %v", err)
 	}
 
 	rdb, err := redisx.New(getenv("REDIS_URL", testRedisURL))

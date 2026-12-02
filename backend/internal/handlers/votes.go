@@ -107,8 +107,8 @@ func (h *Handlers) Vote(c *gin.Context) {
 	})
 
 	c.JSON(http.StatusCreated, gin.H{
-		"accepted": true,
+		"accepted":  true,
 		"voted_for": *req.OptionIndex,
-		"results": gin.H{"counts": counts, "total": countsTotal(counts)},
+		"results":   gin.H{"counts": counts, "total": countsTotal(counts)},
 	})
 }

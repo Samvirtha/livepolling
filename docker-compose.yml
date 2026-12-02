@@ -45,6 +45,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me}
       CORS_ORIGIN: http://localhost:5173,http://localhost:3000
       PORT: "8080"
+      RATE_LIMIT_VOTES_PER_MIN: ${RATE_LIMIT_VOTES_PER_MIN:-100000}
     ports:
       - "8080:8080"
     depends_on:

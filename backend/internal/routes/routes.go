@@ -30,8 +30,8 @@ func Setup(h *handlers.Handlers, cfg *config.Config, rdb *redisx.Client) *gin.En
 	polls := api.Group("/polls")
 	polls.POST("", middleware.AuthRequired(cfg), h.Create)
 	polls.GET("", middleware.AuthRequired(cfg), h.ListMine)
-	polls.GET("/:id", h.GetPoll)                // public
-	polls.GET("/:id/stream", h.Stream)          // public SSE
+	polls.GET("/:id", h.GetPoll)       // public
+	polls.GET("/:id/stream", h.Stream) // public SSE
 	polls.POST("/:id/vote", middleware.OptionalAuth(cfg), middleware.VoteRateLimit(rdb, cfg), h.Vote)
 
 	// Owner-only management: JWT + ownership check on every route.
