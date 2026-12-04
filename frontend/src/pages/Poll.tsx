@@ -93,7 +93,7 @@ export function PollPage() {
         <div className="panel state-card">
           <h1>This poll was deleted</h1>
           <p className="muted">The owner removed it. Nothing to see here anymore.</p>
-          <Link className="btn btn-primary" to="/">Go to LivePoll</Link>
+          <Link className="btn btn-primary" to="/">Go to LivePolling</Link>
         </div>
       </main>
     )
@@ -105,7 +105,7 @@ export function PollPage() {
         <div className="panel state-card">
           <h1>Poll not found</h1>
           <p className="muted">{loadError || 'Check the link you were sent.'}</p>
-          <Link className="btn btn-primary" to="/">Go to LivePoll</Link>
+          <Link className="btn btn-primary" to="/">Go to LivePolling</Link>
         </div>
       </main>
     )
@@ -117,7 +117,7 @@ export function PollPage() {
   return (
     <main className="poll-page">
       <header className="topbar">
-        <Link to="/" className="wordmark wordmark-link">LIVE<span>POLL</span></Link>
+        <Link to="/" className="wordmark wordmark-link">LIVE<span>POLLING</span></Link>
         <div className="topbar-right">
           {state !== 'live' && <span className={`chip chip-${state}`}>{state === 'closed' ? 'Closed' : 'Expired'}</span>}
           <Watching viewers={poll.viewers ?? 0} status={status} />

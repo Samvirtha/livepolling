@@ -18,15 +18,15 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"livepoll/backend/internal/config"
-	"livepoll/backend/internal/db"
-	"livepoll/backend/internal/handlers"
-	"livepoll/backend/internal/redisx"
-	"livepoll/backend/internal/routes"
+	"livepolling/backend/internal/config"
+	"livepolling/backend/internal/db"
+	"livepolling/backend/internal/handlers"
+	"livepolling/backend/internal/redisx"
+	"livepolling/backend/internal/routes"
 )
 
 const (
-	testMongoDB  = "livepoll_test"
+	testMongoDB  = "livepolling_test"
 	testRedisURL = "redis://localhost:6379/1" // DB 1: isolated from dev data
 )
 

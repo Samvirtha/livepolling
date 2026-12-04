@@ -50,7 +50,7 @@ export function Presenter() {
   return (
     <main className="presenter">
       <header className="presenter-top">
-        <Link to="/" className="wordmark wordmark-link">LIVE<span>POLL</span></Link>
+        <Link to="/" className="wordmark wordmark-link">LIVE<span>POLLING</span></Link>
         {poll.closed && <span className="chip chip-closed">Closed</span>}
         <Watching viewers={poll.viewers ?? 0} status={status} />
         <Link className="btn btn-ghost" to={`/p/${id}`}>Exit presenter</Link>

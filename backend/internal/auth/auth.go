@@ -7,7 +7,7 @@ import (
 
 	"github.com/golang-jwt/jwt/v5"
 
-	"livepoll/backend/internal/config"
+	"livepolling/backend/internal/config"
 )
 
 type Claims struct {

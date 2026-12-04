@@ -9,7 +9,7 @@ import (
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 
-	"livepoll/backend/internal/models"
+	"livepolling/backend/internal/models"
 )
 
 // Connect creates a Mongo client. mongo.Connect does not dial eagerly,

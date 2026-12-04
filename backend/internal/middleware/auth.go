@@ -7,8 +7,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"livepoll/backend/internal/auth"
-	"livepoll/backend/internal/config"
+	"livepolling/backend/internal/auth"
+	"livepolling/backend/internal/config"
 )
 
 const (

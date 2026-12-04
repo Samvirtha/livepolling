@@ -1,4 +1,4 @@
-# LivePoll
+# LivePolling
 
 Create a poll → share the link → your audience votes → everyone watching sees
 results update **live, with no refresh**.
@@ -85,7 +85,7 @@ npm install && npm run dev              # http://localhost:5173
 |---|---|---|
 | `PORT` | HTTP port | `8080` |
 | `MONGO_URI` | Mongo connection string | `mongodb://localhost:27017` |
-| `MONGO_DB` | Database name | `livepoll` |
+| `MONGO_DB` | Database name | `livepolling` |
 | `REDIS_URL` | `redis://` or `rediss://` (Upstash TLS) | `redis://localhost:6379` |
 | `JWT_SECRET` | HS256 signing key (**required in prod**) | dev fallback + loud warning |
 | `CORS_ORIGIN` | Comma-separated allow-list | localhost dev origins |
@@ -220,7 +220,7 @@ You will deploy four things: **MongoDB Atlas** (db), **Upstash** (redis),
 2. Create a database user (save the password).
 3. Network access → allow `0.0.0.0/0` (Render egress IPs aren't fixed on free plans).
 4. **Connect → Drivers** → copy the URI:
-   `mongodb+srv://<user>:<pass>@cluster0.xxxxx.mongodb.net/livepoll`
+   `mongodb+srv://<user>:<pass>@cluster0.xxxxx.mongodb.net/livepolling`
 
 ### 2. Upstash Redis (free tier)
 
@@ -237,12 +237,12 @@ You will deploy four things: **MongoDB Atlas** (db), **Upstash** (redis),
    - **Instance type:** Free
 4. Environment variables:
    - `MONGO_URI` = your Atlas `mongodb+srv://…` URI
-   - `MONGO_DB` = `livepoll`
+   - `MONGO_DB` = `livepolling`
    - `REDIS_URL` = your Upstash `rediss://…` URL
    - `JWT_SECRET` = `openssl rand -hex 32`
    - `CORS_ORIGIN` = `https://<your-app>.vercel.app` (add your Vercel URL here!)
    - `PORT` = `8080` (Render also injects its own; the app honors both)
-5. Deploy. Note the service URL, e.g. `https://livepoll-api.onrender.com`.
+5. Deploy. Note the service URL, e.g. `https://livepolling-api.onrender.com`.
 6. Health check path: `/api/health`.
 
 > Free Render instances sleep after inactivity; the first request wakes them
@@ -255,7 +255,7 @@ You will deploy four things: **MongoDB Atlas** (db), **Upstash** (redis),
    - **Root directory:** `frontend`
    - Framework preset: **Vite** (build `npm run build`, output `dist`)
 3. Environment variables:
-   - `VITE_API_URL` = `https://livepoll-api.onrender.com` (your Render URL, **no trailing slash**)
+   - `VITE_API_URL` = `https://livepolling-api.onrender.com` (your Render URL, **no trailing slash**)
 4. Deploy → note your URL `https://<app>.vercel.app`.
 5. Go back to Render and make sure `CORS_ORIGIN` contains exactly this URL.
 
@@ -274,7 +274,7 @@ Vercel needs to serve `index.html` for client-side routes. Add
 
 ### 6. Verify
 
-- `curl https://livepoll-api.onrender.com/api/health` → `{"mongo":true,"redis":true,...}`
+- `curl https://livepolling-api.onrender.com/api/health` → `{"mongo":true,"redis":true,...}`
 - Sign up on the Vercel app, create a poll, open the share link on your phone,
   vote, and watch the desktop results move with no refresh.
 

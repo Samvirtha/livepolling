@@ -1,4 +1,4 @@
-module livepoll/backend
+module livepolling/backend
 
 go 1.27.4
 

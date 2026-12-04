@@ -46,7 +46,7 @@ func Load() *Config {
 	cfg := &Config{
 		Port:        getenv("PORT", "8080"),
 		MongoURI:    getenv("MONGO_URI", "mongodb://localhost:27017"),
-		MongoDB:     getenv("MONGO_DB", "livepoll"),
+		MongoDB:     getenv("MONGO_DB", "livepolling"),
 		RedisURL:    getenv("REDIS_URL", "redis://localhost:6379"),
 		JWTSecret:   os.Getenv("JWT_SECRET"),
 		CORSOrigins: splitOrigins(os.Getenv("CORS_ORIGIN")),

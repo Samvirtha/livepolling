@@ -36,7 +36,7 @@ export function Dashboard() {
   return (
     <main className="dash-page">
       <header className="topbar">
-        <p className="wordmark">LIVE<span>POLL</span></p>
+        <p className="wordmark">LIVE<span>POLLING</span></p>
         <div className="topbar-right">
           <span className="muted">{user?.email}</span>
           <button type="button" className="btn btn-ghost" onClick={logout}>

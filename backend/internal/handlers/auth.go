@@ -11,13 +11,13 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/mongo"
 
-	"livepoll/backend/internal/auth"
-	"livepoll/backend/internal/config"
-	"livepoll/backend/internal/db"
-	"livepoll/backend/internal/middleware"
-	"livepoll/backend/internal/models"
-	"livepoll/backend/internal/redisx"
-	"livepoll/backend/internal/validation"
+	"livepolling/backend/internal/auth"
+	"livepolling/backend/internal/config"
+	"livepolling/backend/internal/db"
+	"livepolling/backend/internal/middleware"
+	"livepolling/backend/internal/models"
+	"livepolling/backend/internal/redisx"
+	"livepolling/backend/internal/validation"
 )
 
 type Handlers struct {

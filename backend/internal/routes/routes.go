@@ -5,10 +5,10 @@ package routes
 import (
 	"github.com/gin-gonic/gin"
 
-	"livepoll/backend/internal/config"
-	"livepoll/backend/internal/handlers"
-	"livepoll/backend/internal/middleware"
-	"livepoll/backend/internal/redisx"
+	"livepolling/backend/internal/config"
+	"livepolling/backend/internal/handlers"
+	"livepolling/backend/internal/middleware"
+	"livepolling/backend/internal/redisx"
 )
 
 func Setup(h *handlers.Handlers, cfg *config.Config, rdb *redisx.Client) *gin.Engine {

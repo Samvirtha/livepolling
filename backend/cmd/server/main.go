@@ -9,11 +9,11 @@ import (
 	"syscall"
 	"time"
 
-	"livepoll/backend/internal/config"
-	"livepoll/backend/internal/db"
-	"livepoll/backend/internal/handlers"
-	"livepoll/backend/internal/redisx"
-	"livepoll/backend/internal/routes"
+	"livepolling/backend/internal/config"
+	"livepolling/backend/internal/db"
+	"livepolling/backend/internal/handlers"
+	"livepolling/backend/internal/redisx"
+	"livepolling/backend/internal/routes"
 )
 
 func main() {

@@ -40,7 +40,7 @@ export function Login() {
   return (
     <main className="auth-page">
       <div className="auth-card">
-        <p className="wordmark wordmark-sm">LIVE<span>POLL</span></p>
+        <p className="wordmark wordmark-sm">LIVE<span>POLLING</span></p>
         <h1>{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
         <p className="muted">
           {mode === 'login'

@@ -9,8 +9,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 
-	"livepoll/backend/internal/db"
-	"livepoll/backend/internal/redisx"
+	"livepolling/backend/internal/db"
+	"livepolling/backend/internal/redisx"
 )
 
 const (

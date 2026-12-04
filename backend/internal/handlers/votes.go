@@ -7,11 +7,11 @@ import (
 	"github.com/gin-gonic/gin"
 	"go.mongodb.org/mongo-driver/mongo"
 
-	"livepoll/backend/internal/db"
-	"livepoll/backend/internal/middleware"
-	"livepoll/backend/internal/models"
-	"livepoll/backend/internal/redisx"
-	"livepoll/backend/internal/validation"
+	"livepolling/backend/internal/db"
+	"livepolling/backend/internal/middleware"
+	"livepolling/backend/internal/models"
+	"livepolling/backend/internal/redisx"
+	"livepolling/backend/internal/validation"
 )
 
 // Anonymous voters identify themselves with a random id their browser
