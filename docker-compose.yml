@@ -39,10 +39,11 @@ services:
     build: ./backend
     restart: unless-stopped
     environment:
-      MONGO_URI: mongodb+srv://rajasamvirthashebuilds_db_user:yVajwHVFdyUZOGV9@cluster0.zmpi3g3.mongodb.net/
-      MONGO_DB: livepolling
-      REDIS_URL: rediss://default:gQAAAAAAAvxKAAIgcDJjM2U2ZmNjMDRiMWE0Nzc1YmZhNzkwMDg0YWY4NDgxYQ@decent-turtle-195658.upstash.io:6379
-      JWT_SECRET: ${7c1ceabe55671a41dffd413527a244c5f85609c8085a96bb1db4148cf1f9e0ac}
+      # Real values live in the gitignored root .env (copy from .env.example).
+      MONGO_URI: ${MONGO_URI:-mongodb://mongo:27017}
+      MONGO_DB: ${MONGO_DB:-livepolling}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-secret-change-me}
       CORS_ORIGIN: http://localhost:5173,http://localhost:3000
       PORT: "8080"
       RATE_LIMIT_VOTES_PER_MIN: ${RATE_LIMIT_VOTES_PER_MIN:-100000}
