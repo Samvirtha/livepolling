@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "https://livepolling-w0up.onrender.com/api/$1" },
+    { "source": "/api/(.*)", "destination": "https://livepolling-1-l5oc.onrender.com/api/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
