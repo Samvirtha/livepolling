@@ -36,8 +36,26 @@ export default function App() {
             </RequireAuth>
           }
         />
-        <Route path="/p/:id" element={<PollPage />} />
-        <Route path="/p/:id/present" element={<Presenter />} />
+        {/* Shared poll links require a signed-in session: visitors land on
+            /login first (RequireAuth), then bounce back here after auth.
+            A cached token is validated via /me, so returning users skip
+            straight to the poll. */}
+        <Route
+          path="/p/:id"
+          element={
+            <RequireAuth>
+              <PollPage />
+            </RequireAuth>
+          }
+        />
+        <Route
+          path="/p/:id/present"
+          element={
+            <RequireAuth>
+              <Presenter />
+            </RequireAuth>
+          }
+        />
         <Route
           path="*"
           element={

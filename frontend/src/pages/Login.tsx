@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { ApiError } from '../api/client'
 
@@ -9,13 +9,20 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export function Login() {
   const { user, ready, login, signup } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [mode, setMode] = useState<'login' | 'signup'>('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  if (ready && user) return <Navigate to="/dashboard" replace />
+  // RequireAuth sends guarded routes here with state.from; after signing in
+  // we return the user to whatever they originally opened (e.g. a shared
+  // poll link) instead of always dumping them on the dashboard.
+  const state = location.state as { from?: { pathname?: string } } | null
+  const target = state?.from?.pathname ?? '/dashboard'
+
+  if (ready && user) return <Navigate to={target} replace />
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -29,7 +36,7 @@ export function Login() {
     try {
       if (mode === 'login') await login(email, password)
       else await signup(email, password)
-      navigate('/dashboard')
+      navigate(target, { replace: true })
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong.')
     } finally {
@@ -45,7 +52,7 @@ export function Login() {
         <p className="muted">
           {mode === 'login'
             ? 'Sign in to create polls and watch votes arrive in real time.'
-            : 'One account, unlimited polls. Your audience needs no account at all.'}
+            : 'One account, unlimited polls. Shared poll links ask your audience to sign in first.'}
         </p>
 
         <div className="tabs" role="tablist" aria-label="Authentication mode">
